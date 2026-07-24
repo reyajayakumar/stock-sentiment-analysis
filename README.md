@@ -1,14 +1,14 @@
 # Stock Sentiment Analysis
-This project tests whether real-time news sentiment correlates with short-term stock price movement and uses live data from an API instead of a dataset.
+Tests whether real-time news sentiment correlates with short-term stock price movement, using live data pulled directly from an API rather than a static dataset. Result: no strong or consistent correlation over a ~30-day AAPL window — likely due to unfiltered, general-purpose headlines diluting the signal. Full analysis and reasoning below.
 
 **What it does**
 This project builds an end-to-end pipeline that:
 - Pulls live news headlines about a stock (Apple/AAPL) using the NewsAPI everything endpoint
-- Scores each headline's sentiment using VADER (Valence Aware Dictionary and sEntiment Reasoner), a rule-based NLP sentiment analysis tool, producing a compound score from -1 (very negative) to +1 (very positive)
+- Scores each headline's sentiment using VADER (Valence Aware Dictionary and sEntiment Reasoner), a rule-based NLP sentiment tool, producing a compound score from -1 (very negative) to +1 (very positive)
 - Aggregates sentiment by day, averaging across all headlines published that day
-Pulls historical stock price data for the same time window using yfinance
-Merges sentiment and price data by date into a single table
-Visualizes both trends on a dual-axis line chart to compare them visually
+- Pulls historical stock price data for the same time window using yfinance
+- Merges sentiment and price data by date into a single table
+- Visualizes both trends on a dual-axis line chart to compare them visually
 
 
 **Tools & libraries**
@@ -17,7 +17,7 @@ requests — fetching data from NewsAPI
 pandas — data cleaning, aggregation, and merging
 vaderSentiment — headline sentiment scoring
 yfinance — historical stock price data
-matplotlib — dual-axis visualization
+matplotlib / seaborn — dual-axis visualization
 
 
 **Key finding**
@@ -36,10 +36,8 @@ matplotlib — dual-axis visualization
 
 **How to run it**
 
-Clone this repo and open analysis.ipynb in VS Code or Jupyter
-Install dependencies:
-
+- Clone this repo and open analysis.ipynb in VS Code or Jupyter
+- Install dependencies:
    pip install requests pandas matplotlib seaborn vaderSentiment yfinance
-
-Get a free API key from newsapi.org and set it as API_KEY in the notebook
-Run all cells in order
+- Get a free API key from newsapi.org and set it as API_KEY in the notebook
+- Run all cells in order
